@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://h2lcvwflp8kr"]
+
+[ext_resource type="Script" uid="uid://box226vcdsm33" path="res://enemy_bullet.gd" id="1_gl7bs"]
+[ext_resource type="Texture2D" uid="uid://drcvwd048n8bc" path="res://enemy bullet.png" id="2_mgp66"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_eisir"]
+radius = 3.0
+
+[node name="Enemy Bullet" type="Area2D"]
+collision_mask = 4
+script = ExtResource("1_gl7bs")
+
+[node name="EnemyBullet" type="Sprite2D" parent="."]
+texture = ExtResource("2_mgp66")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_eisir")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
+
+[connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

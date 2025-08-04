@@ -1,0 +1,300 @@
+[gd_scene load_steps=16 format=3 uid="uid://cuop8d3re0i7r"]
+
+[ext_resource type="Texture2D" uid="uid://jukkqrpelrwd" path="res://Space Background.png" id="1_ejkig"]
+[ext_resource type="PackedScene" uid="uid://d4aeapp2p3ohh" path="res://bullet.tscn" id="2_3j13y"]
+[ext_resource type="Texture2D" uid="uid://cn6qqxluyueja" path="res://space ship.png" id="2_opoa0"]
+[ext_resource type="Script" uid="uid://bcm1b0a41verg" path="res://player.gd" id="2_q10we"]
+[ext_resource type="Script" uid="uid://cysjorcdq0yev" path="res://play_area.gd" id="4_3j13y"]
+[ext_resource type="Texture2D" uid="uid://dteiy4k0jfuxb" path="res://Healthbar_over(1).png" id="4_8vckj"]
+[ext_resource type="Texture2D" uid="uid://d3nijis8yombh" path="res://Healthbar.png" id="5_eisir"]
+[ext_resource type="PackedScene" uid="uid://dser82ktevuej" path="res://enemy.tscn" id="7_1t08c"]
+[ext_resource type="PackedScene" uid="uid://h2lcvwflp8kr" path="res://enemy_bullet.tscn" id="7_tyhia"]
+[ext_resource type="PackedScene" uid="uid://cttx7ubruked2" path="res://coin.tscn" id="10_eisir"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_q10we"]
+radius = 19.0
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_gs1g4"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_1t08c"]
+normal = Vector2(0, 1)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_tyhia"]
+normal = Vector2(1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_8vckj"]
+normal = Vector2(-1, 0)
+
+[node name="mission 1" type="Node2D"]
+
+[node name="player" type="CharacterBody2D" parent="."]
+z_index = 5
+position = Vector2(686.965, 408)
+collision_layer = 4
+collision_mask = 9
+script = ExtResource("2_q10we")
+bullet = ExtResource("2_3j13y")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="player"]
+shape = SubResource("CircleShape2D_q10we")
+
+[node name="SpaceShip" type="Sprite2D" parent="player"]
+position = Vector2(0.999992, -3)
+scale = Vector2(0.107889, 0.107889)
+texture = ExtResource("2_opoa0")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="player"]
+
+[node name="Label" type="Label" parent="player/CanvasLayer"]
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_font_sizes/font_size = 30
+text = "Score: 0"
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="player/CanvasLayer"]
+texture_filter = 1
+offset_left = 811.0
+offset_top = 5.0
+offset_right = 851.0
+offset_bottom = 45.0
+scale = Vector2(10, 10)
+value = 100.0
+fill_mode = 1
+texture_over = ExtResource("4_8vckj")
+texture_progress = ExtResource("5_eisir")
+texture_progress_offset = Vector2(1, 1)
+
+[node name="Timer" type="Timer" parent="player"]
+
+[node name="Play Area" type="StaticBody2D" parent="."]
+collision_layer = 8
+collision_mask = 12
+script = ExtResource("4_3j13y")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Play Area"]
+position = Vector2(378, 645)
+shape = SubResource("WorldBoundaryShape2D_gs1g4")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Play Area"]
+shape = SubResource("WorldBoundaryShape2D_1t08c")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Play Area"]
+shape = SubResource("WorldBoundaryShape2D_tyhia")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="Play Area"]
+position = Vector2(1153, 16)
+shape = SubResource("WorldBoundaryShape2D_8vckj")
+
+[node name="Camera2D" type="Camera2D" parent="Play Area"]
+position = Vector2(579, 326)
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+position = Vector2(-9, -2286)
+motion_mirroring = Vector2(0, 4600)
+
+[node name="background" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer"]
+z_index = -2
+position = Vector2(574, -508)
+rotation = 1.5708
+scale = Vector2(3.52312, 3.52312)
+texture = ExtResource("1_ejkig")
+
+[node name="background2" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer"]
+z_index = -2
+position = Vector2(584, 1787)
+rotation = 1.5708
+scale = Vector2(3.52312, 3.52312)
+texture = ExtResource("1_ejkig")
+
+[node name="bullet" parent="." instance=ExtResource("2_3j13y")]
+position = Vector2(610, 341)
+
+[node name="Enemy Bullet" parent="." instance=ExtResource("7_tyhia")]
+position = Vector2(309, 204)
+
+[node name="enemies" type="Node" parent="."]
+
+[node name="enemy" parent="enemies" instance=ExtResource("7_1t08c")]
+position = Vector2(306, 171)
+
+[node name="enemy38" parent="enemies" instance=ExtResource("7_1t08c")]
+position = Vector2(556, -1453)
+scale = Vector2(10, 10)
+points_value = 100
+health = 10
+
+[node name="enemy2" parent="enemies" instance=ExtResource("7_1t08c")]
+position = Vector2(477, 109)
+
+[node name="enemy3" parent="enemies" instance=ExtResource("7_1t08c")]
+position = Vector2(754, -1)
+
+[node name="enemy4" parent="enemies" instance=ExtResource("7_1t08c")]
+position = Vector2(493, -109)
+
+[node name="enemy5" parent="enemies" instance=ExtResource("7_1t08c")]
+position = Vector2(205, -208)
+
+[node name="enemy6" parent="enemies" instance=ExtResource("7_1t08c")]
+position = Vector2(205, -208)
+
+[node name="enemy7" parent="enemies" instance=ExtResource("7_1t08c")]
+position = Vector2(335, -296)
+
+[node name="enemy8" parent="enemies" instance=ExtResource("7_1t08c")]
+position = Vector2(637, -331)
+
+[node name="enemy9" parent="enemies" instance=ExtResource("7_1t08c")]
+position = Vector2(895, -351)
+
+[node name="enemy10" parent="enemies" instance=ExtResource("7_1t08c")]
+position = Vector2(1125, -588)
+
+[node name="enemy11" parent="enemies" instance=ExtResource("7_1t08c")]
+position = Vector2(1082, -591)
+
+[node name="enemy12" parent="enemies" instance=ExtResource("7_1t08c")]
+position = Vector2(1027, -590)
+
+[node name="enemy13" parent="enemies" instance=ExtResource("7_1t08c")]
+position = Vector2(971, -590)
+
+[node name="enemy14" parent="enemies" instance=ExtResource("7_1t08c")]
+position = Vector2(910, -590)
+
+[node name="enemy15" parent="enemies" instance=ExtResource("7_1t08c")]
+position = Vector2(865, -593)
+
+[node name="enemy16" parent="enemies" instance=ExtResource("7_1t08c")]
+position = Vector2(804, -590)
+
+[node name="enemy17" parent="enemies" instance=ExtResource("7_1t08c")]
+position = Vector2(728, -595)
+
+[node name="enemy18" parent="enemies" instance=ExtResource("7_1t08c")]
+position = Vector2(668, -594)
+
+[node name="enemy19" parent="enemies" instance=ExtResource("7_1t08c")]
+position = Vector2(580, -595)
+
+[node name="enemy20" parent="enemies" instance=ExtResource("7_1t08c")]
+position = Vector2(621, -595)
+
+[node name="enemy21" parent="enemies" instance=ExtResource("7_1t08c")]
+position = Vector2(763, -590)
+
+[node name="enemy22" parent="enemies" instance=ExtResource("7_1t08c")]
+position = Vector2(541, -589)
+
+[node name="enemy23" parent="enemies" instance=ExtResource("7_1t08c")]
+position = Vector2(541, -589)
+
+[node name="enemy24" parent="enemies" instance=ExtResource("7_1t08c")]
+position = Vector2(455, -592)
+
+[node name="enemy25" parent="enemies" instance=ExtResource("7_1t08c")]
+position = Vector2(395, -591)
+
+[node name="enemy26" parent="enemies" instance=ExtResource("7_1t08c")]
+position = Vector2(307, -592)
+
+[node name="enemy27" parent="enemies" instance=ExtResource("7_1t08c")]
+position = Vector2(348, -592)
+
+[node name="enemy28" parent="enemies" instance=ExtResource("7_1t08c")]
+position = Vector2(490, -587)
+
+[node name="enemy29" parent="enemies" instance=ExtResource("7_1t08c")]
+position = Vector2(268, -586)
+
+[node name="enemy30" parent="enemies" instance=ExtResource("7_1t08c")]
+position = Vector2(268, -586)
+
+[node name="enemy31" parent="enemies" instance=ExtResource("7_1t08c")]
+position = Vector2(195, -593)
+
+[node name="enemy32" parent="enemies" instance=ExtResource("7_1t08c")]
+position = Vector2(135, -592)
+
+[node name="enemy33" parent="enemies" instance=ExtResource("7_1t08c")]
+position = Vector2(47, -593)
+
+[node name="enemy34" parent="enemies" instance=ExtResource("7_1t08c")]
+position = Vector2(88, -593)
+
+[node name="enemy35" parent="enemies" instance=ExtResource("7_1t08c")]
+position = Vector2(230, -588)
+
+[node name="enemy36" parent="enemies" instance=ExtResource("7_1t08c")]
+position = Vector2(8, -587)
+
+[node name="enemy37" parent="enemies" instance=ExtResource("7_1t08c")]
+position = Vector2(8, -587)
+
+[node name="coins" type="Node" parent="."]
+
+[node name="Coin" parent="coins" instance=ExtResource("10_eisir")]
+position = Vector2(695, -595)
+
+[node name="Coin2" parent="coins" instance=ExtResource("10_eisir")]
+position = Vector2(267, -251)
+
+[node name="Coin3" parent="coins" instance=ExtResource("10_eisir")]
+position = Vector2(951, -572)
+
+[node name="Coin4" parent="coins" instance=ExtResource("10_eisir")]
+position = Vector2(488, 10)
+
+[node name="Coin5" parent="coins" instance=ExtResource("10_eisir")]
+position = Vector2(378, 138)
+
+[node name="Coin6" parent="coins" instance=ExtResource("10_eisir")]
+position = Vector2(719, -701)
+
+[node name="Coin7" parent="coins" instance=ExtResource("10_eisir")]
+position = Vector2(971, -701)
+
+[node name="Coin8" parent="coins" instance=ExtResource("10_eisir")]
+position = Vector2(500, -882)
+
+[node name="Coin9" parent="coins" instance=ExtResource("10_eisir")]
+position = Vector2(104, -932)
+
+[node name="Coin10" parent="coins" instance=ExtResource("10_eisir")]
+position = Vector2(167, -755)
+
+[node name="Coin11" parent="coins" instance=ExtResource("10_eisir")]
+position = Vector2(170, -929)
+
+[node name="Coin12" parent="coins" instance=ExtResource("10_eisir")]
+position = Vector2(745, -944)
+
+[node name="Coin13" parent="coins" instance=ExtResource("10_eisir")]
+position = Vector2(560, -930)
+
+[node name="Coin14" parent="coins" instance=ExtResource("10_eisir")]
+position = Vector2(690, -942)
+
+[node name="Coin15" parent="coins" instance=ExtResource("10_eisir")]
+position = Vector2(623, -939)
+
+[node name="Coin16" parent="coins" instance=ExtResource("10_eisir")]
+position = Vector2(453, -1150)
+
+[node name="Coin17" parent="coins" instance=ExtResource("10_eisir")]
+position = Vector2(698, -1212)
+
+[node name="Coin18" parent="coins" instance=ExtResource("10_eisir")]
+position = Vector2(513, -1198)
+
+[node name="Coin19" parent="coins" instance=ExtResource("10_eisir")]
+position = Vector2(643, -1210)
+
+[node name="Coin20" parent="coins" instance=ExtResource("10_eisir")]
+position = Vector2(576, -1207)
+
+[connection signal="timeout" from="player/Timer" to="player" method="_on_timer_timeout"]
+[connection signal="body_entered" from="bullet" to="player" method="_on_bullet_body_entered"]
